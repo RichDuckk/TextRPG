@@ -9,35 +9,11 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include "game_types.hpp"
 
 // Я задаю единую ширину всех экранов и оставляю терминалу запас до правого края.
 constexpr std::size_t screenWidth = 108;
 
-// Здесь я храню состояние героя. Все три характеристики начинаются с пяти.
-struct Player {
-    int strength = 5;
-    int frostMagic = 5;
-    int dexterity = 5;
-    int freePoints = 3;
-    std::map<std::string, int> inventory{{"Обычная стрела", 2}};
-};
-
-enum class RequirementType { stat, item };
-struct Requirement { RequirementType type; std::string name; int amount; };
-struct Reward { std::string item; int amount; };
-struct StatReward { std::string stat; int amount; };
-struct Choice {
-    std::string text;
-    std::string nextSceneId;
-    std::vector<Requirement> requirements;
-    std::vector<Requirement> costs;
-};
-struct Scene {
-    std::string id;
-    std::vector<Choice> choices;
-    std::vector<Reward> rewards;
-    std::vector<StatReward> statRewards;
-};
 struct SpeakerStyle { std::string name; std::string color; };
 
 // Здесь я выбираю отдельный цвет для каждой подписи говорящего.

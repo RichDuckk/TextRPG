@@ -22,6 +22,19 @@ cmake --build build
 
 Тексты сцен находятся в `data/scenes/`. Запускай игру из корневой папки проекта, чтобы программа могла найти эти файлы.
 
+### Графическое окно (экспериментальный прототип)
+
+Терминальная версия остаётся доступной отдельно. Для графического окна нужна SFML 3 и Homebrew на macOS:
+
+```sh
+brew install sfml
+cmake -S . -B build -DBUILD_WINDOW_GAME=ON
+cmake --build build --target game_window
+./build/game_window
+```
+
+В прототипе можно начать игру, распределить очки, читать сцены и выбирать действия мышью. Колесо мыши прокручивает длинный текст; Enter выбирает единственный доступный вариант или начинает новую игру из меню. Escape возвращает в меню. Окно сохраняет раскладку при изменении размера и полноэкранном режиме. Запускай из корня проекта, чтобы загрузились файлы сцен.
+
 ## English
 
 *The Ice Throne* is a single-player terminal RPG written in standard C++. Its first chapter is based on the Ripple story files. Scene text is kept separate from the game code.
@@ -43,3 +56,16 @@ Choose **Start Game** or **Exit** from the main menu. Strength, Frost, and Dexte
 During a scene, press `0` to open the inventory, which shows your attributes and items, or `9` to open Settings. Settings lets you return to the game, save or load, or quit. The save is stored locally in `savegame.txt`.
 
 Scene text is stored in `data/scenes/`. Run the game from the project root so it can find these files.
+
+### Graphical window (experimental prototype)
+
+The terminal version remains available as a separate target. The graphical window requires SFML 3 and Homebrew on macOS:
+
+```sh
+brew install sfml
+cmake -S . -B build -DBUILD_WINDOW_GAME=ON
+cmake --build build --target game_window
+./build/game_window
+```
+
+The prototype includes character setup, scene text, and mouse choices. Use the mouse wheel to scroll long scenes; press Enter when there is only one available choice or to start a new game from the menu. Escape returns to the menu. The layout adapts when the window is resized or maximized. Run it from the project root so it can load the scene files.
